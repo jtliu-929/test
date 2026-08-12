@@ -1,13 +1,5 @@
 pipeline {
     agent any
-    
-    // 定义全局变量
-    environment {
-        // 如果你的网络需要代理，取消注释并配置
-        // HTTP_PROXY = 'http://proxy.yourcompany.com:8080'
-        // HTTPS_PROXY = 'http://proxy.yourcompany.com:8080'
-        // NO_PROXY = 'localhost,127.0.0.1'
-    }
 
     stages {
         // ========== 1. 代码拉取阶段 ==========
