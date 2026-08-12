@@ -174,14 +174,11 @@ pipeline {
                 echo '==========================================='
                 
                 script {
-                    // 归档常见的构建产物
-                    def artifacts = findFiles(glob: '**/*.jar, **/*.war, **/dist/**/*, **/build/**/*')
-                    
-                    if (artifacts.size() > 0) {
-                        // 归档所有 jar/war/dist/build 文件
+                    // 尝试归档常见的构建产物
+                    try {
                         archiveArtifacts artifacts: '**/*.jar, **/*.war, **/dist/**/*, **/build/**/*', fingerprint: true
-                        echo "已归档 ${artifacts.size()} 个文件"
-                    } else {
+                        echo '构建产物已归档'
+                    } catch (Exception e) {
                         echo '未找到可归档的构建产物'
                     }
                 }
