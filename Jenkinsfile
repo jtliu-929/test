@@ -15,8 +15,8 @@ pipeline {
                     branches: [[name: '*/main']],  // 如果是 master 分支，改为 '*/master'
                     userRemoteConfigs: [[
                         url: 'https://github.com/jtliu-929/test.git',
-                        // 需要在 Jenkins 中创建 Secret text 类型的凭证，ID 为 'github-token'
-                        credentialsId: 'github-token'
+                        // 需要在 Jenkins 中创建 Secret text 类型的凭证，ID 为 'github_token'
+                        credentialsId: 'github_token'
                     ]],
                     // 可选：拉取深度，加快拉取速度
                     extensions: [[
