@@ -12,7 +12,7 @@ pipeline {
                 // 方式一：使用 HTTPS + Token（推荐 Windows 环境）
                 checkout([
                     $class: 'GitSCM',
-                    branches: [[name: '*/main']],  // 如果是 master 分支，改为 '*/master'
+                    branches: [[name: '*/master']],  // 如果是 master 分支，改为 '*/master'
                     userRemoteConfigs: [[
                         url: 'https://github.com/jtliu-929/test.git',
                         // 需要在 Jenkins 中创建 Secret text 类型的凭证，ID 为 'github_token'
