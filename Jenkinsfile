@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    // 禁用自动检出
+    options {
+        skipDefaultCheckout true
+    }
+
     stages {
         // ========== 1. 代码拉取阶段 ==========
         stage('Checkout') {
